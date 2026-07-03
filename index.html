@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Curated Closet — Daily Style</title>
+    <meta name="description" content="A refined editorial lookbook. Discover trending beauty, nail art, and style curated daily.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --ivory: #FAF8F5;
+            --charcoal: #1A1A1A;
+            --warm-gray: #8A8279;
+            --rose-gold: #B76E79;
+            --blush: #F5E6E8;
+            --sage: #C4CEAC;
+            --gold: #C9A86C;
+            --border: rgba(26,26,26,0.08);
+        }
+        
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--ivory);
+            color: var(--charcoal);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        /* Typography */
+        .serif { font-family: 'Playfair Display', serif; }
+        .editorial { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 60px;
+            transition: all 0.5s ease;
+        }
+        nav.scrolled {
+            background: rgba(250,248,245,0.95);
+            backdrop-filter: blur(20px);
+            padding: 18px 60px;
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3em;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 48px;
+        }
+        .nav-links a {
+            font-size: 0.72em;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--charcoal); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background: var(--charcoal);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 160px 60px 100px;
+            position: relative;
+        }
+        .hero-meta {
+            font-size: 0.68em;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+            margin-bottom: 32px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5em, 8vw, 7em);
+            font-weight: 400;
+            line-height: 1.05;
+            max-width: 900px;
+            margin-bottom: 40px;
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: var(--rose-gold);
+        }
+        .hero-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35em;
+            font-style: italic;
+            color: var(--warm-gray);
+            max-width: 500px;
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.72em;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            text-decoration: none;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--charcoal);
+            transition: all 0.3s;
+        }
+        .hero-cta:hover { gap: 24px; color: var(--rose-gold); border-color: var(--rose-gold); }
+        .hero-cta svg { width: 20px; transition: transform 0.3s; }
+        .hero-cta:hover svg { transform: translateX(4px); }
+        
+        /* Day Label */
+        .day-label {
+            position: absolute;
+            right: 60px;
+            top: 50%;
+            transform: translateY(-50%) rotate(90deg);
+            transform-origin: center;
+            font-size: 0.65em;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+        }
+        
+        /* Section Headers */
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 50px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .section-head h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            font-weight: 400;
+        }
+        .section-head .meta {
+            font-size: 0.65em;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+        }
+        
+        /* Micro Label */
+        .micro-label {
+            display: inline-block;
+            font-size: 0.6em;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border: 1px solid var(--charcoal);
+            margin-bottom: 16px;
+        }
+        .micro-label.light {
+            border-color: rgba(255,255,255,0.4);
+            color: #fff;
+        }
+        
+        /* Daily Inspiration Gallery */
+        .gallery-section {
+            padding: 100px 60px;
+            background: var(--charcoal);
+            color: #fff;
+        }
+        .gallery-section .section-head {
+            border-color: rgba(255,255,255,0.1);
+        }
+        .gallery-section .section-head .meta {
+            color: rgba(255,255,255,0.5);
+        }
+        .gallery-section h2 {
+            color: #fff;
+        }
+        
+        .masonry {
+            columns: 2;
+            column-gap: 30px;
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255,255,255,0.05);
+        }
+        .masonry-item .img-placeholder {
+            width: 100%;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 280px;
+            transition: transform 0.6s ease;
+        }
+        .masonry-item:hover .img-placeholder { transform: scale(1.03); }
+        .masonry-item .module-title {
+            font-size: 0.6em;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 8px;
+        }
+        .masonry-item .module-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3em;
+            color: #fff;
+        }
+        .masonry-item .module-desc {
+            font-size: 0.75em;
+            color: rgba(255,255,255,0.5);
+            margin-top: 6px;
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .masonry-item .module-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 24px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+        }
+        
+        /* Two Columns inside masonry */
+        .dual-module {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .dual-module .module {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255,255,255,0.03);
+        }
+        .dual-module .img-placeholder {
+            min-height: 220px;
+        }
+        .dual-module .module-overlay {
+            padding: 16px;
+        }
+        
+        /* Shop Section */
+        .shop-section {
+            padding: 100px 60px;
+            background: var(--ivory);
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        .product-card {
+            position: relative;
+        }
+        .product-img {
+            position: relative;
+            background: #F0EDE8;
+            height: 340px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .product-img .display-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            color: var(--warm-gray);
+            text-align: center;
+            padding: 20px;
+        }
+        .product-img .price-tag {
+            position: absolute;
+            top: 16px; left: 16px;
+            font-size: 0.6em;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 5px 10px;
+            background: var(--charcoal);
+            color: #fff;
+        }
+        .product-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05em;
+            font-weight: 500;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .price-row .current {
+            font-size: 1.15em;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+        .price-row .was {
+            font-size: 0.85em;
+            color: var(--warm-gray);
+            text-decoration: line-through;
+        }
+        .shop-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            text-align: center;
+            font-size: 0.65em;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--charcoal);
+            border: 1px solid var(--charcoal);
+            transition: all 0.3s;
+        }
+        .shop-btn:hover {
+            background: var(--charcoal);
+            color: #fff;
+        }
+        
+        /* Daily Trend Banner */
+        .trend-banner {
+            padding: 80px 60px;
+            background: var(--blush);
+            text-align: center;
+        }
+        .trend-banner .day-theme {
+            font-size: 0.65em;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+            margin-bottom: 16px;
+        }
+        .trend-banner h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+        .trend-banner p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.15em;
+            color: var(--warm-gray);
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        .trend-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.7em;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            text-decoration: none;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--charcoal);
+            transition: all 0.3s;
+        }
+        .trend-link:hover { color: var(--rose-gold); border-color: var(--rose-gold); }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 100px 60px;
+            background: var(--charcoal);
+            color: #fff;
+            text-align: center;
+        }
+        .newsletter h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+        .newsletter p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.1em;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 40px;
+        }
+        .newsletter form {
+            display: flex;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .newsletter input {
+            flex: 1;
+            padding: 16px 24px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85em;
+            outline: none;
+        }
+        .newsletter input::placeholder { color: rgba(255,255,255,0.4); }
+        .newsletter input:focus { border-color: rgba(255,255,255,0.4); }
+        .newsletter button {
+            padding: 16px 32px;
+            background: #fff;
+            color: var(--charcoal);
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65em;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .newsletter button:hover { background: var(--rose-gold); color: #fff; }
+        
+        /* Footer */
+        footer {
+            padding: 50px 60px;
+            background: #111;
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+        }
+        footer .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2em;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        footer p {
+            font-size: 0.75em;
+            line-height: 1.8;
+        }
+        footer .affiliate {
+            margin-top: 16px;
+            font-size: 0.7em;
+            color: rgba(255,255,255,0.35);
+        }
+        footer .links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 24px;
+        }
+        footer .links a {
+            font-size: 0.65em;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer .links a:hover { color: #fff; }
+        
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            nav { padding: 20px 30px; }
+            .hero { padding: 140px 30px 80px; }
+            .gallery-section, .shop-section, .trend-banner, .newsletter { padding: 70px 30px; }
+            footer { padding: 40px 30px; }
+            .day-label { display: none; }
+            .masonry { columns: 1; }
+        }
+        @media (max-width: 640px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-logo">The Curated Closet</div>
+        <div class="nav-links">
+            <a href="#inspiration">Inspiration</a>
+            <a href="#shop">Shop</a>
+            <a href="#about">About</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </nav>
+    
+    <!-- HERO -->
+    <section class="hero">
+        <p class="hero-meta" id="hero-date"></p>
+        <h1>The Art of<br><em>Looking Well</em></h1>
+        <p class="hero-sub">A daily editorial lookbook — curated beauty, nail art, and style for the modern aesthetic.</p>
+        <a href="#inspiration" class="hero-cta">
+            Explore Today's Mood
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <div class="day-label" id="day-rotator">Monday Mood</div>
+    </section>
+    
+    <!-- DAILY VISUAL INSPIRATION -->
+    <section class="gallery-section" id="inspiration">
+        <div class="section-head reveal">
+            <h2>Daily Visual Inspiration</h2>
+            <span class="meta" id="gallery-date"></span>
+        </div>
+        
+        <div class="masonry">
+            <!-- Left Column: Nail Art -->
+            <div class="masonry-item reveal">
+                <div class="img-placeholder" id="nail-main" style="min-height: 380px;">
+                    <span class="module-title" id="nail-main-cat">Nail Art Direction</span>
+                    <span class="module-name" id="nail-main-name">White & Mint Mix</span>
+                    <span class="module-desc" id="nail-main-desc">Clean, fresh, effortlessly chic</span>
+                </div>
+                <div class="module-overlay">
+                    <span class="micro-label light">Today's Pick</span>
+                </div>
+            </div>
+            
+            <div class="dual-module">
+                <div class="module reveal">
+                    <div class="img-placeholder" id="nail-2" style="min-height: 200px;">
+                        <span class="module-title">Bright Bold Blue</span>
+                        <span class="module-name" style="font-size: 1em;">Oceanic Pulse</span>
+                    </div>
+                </div>
+                <div class="module reveal">
+                    <div class="img-placeholder" id="nail-3" style="min-height: 200px;">
+                        <span class="module-title">Cherry Red Nails</span>
+                        <span class="module-name" style="font-size: 1em;">Classic Statement</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Hair -->
+            <div class="masonry-item reveal">
+                <div class="img-placeholder" id="hair-main" style="min-height: 300px;">
+                    <span class="module-title" id="hair-main-cat">Hair & Aesthetic Form</span>
+                    <span class="module-name" id="hair-main-name">Fantasy Braids</span>
+                    <span class="module-desc" id="hair-main-desc">Intricate, editorial, statement-making</span>
+                </div>
+            </div>
+            
+            <div class="dual-module">
+                <div class="module reveal">
+                    <div class="img-placeholder" id="hair-2" style="min-height: 180px;">
+                        <span class="module-title">Loose Waves</span>
+                        <span class="module-name" style="font-size: 1em;">Effortless Luxe</span>
+                    </div>
+                </div>
+                <div class="module reveal">
+                    <div class="img-placeholder" id="hair-3" style="min-height: 180px;">
+                        <span class="module-title">Structured Updos</span>
+                        <span class="module-name" style="font-size: 1em;">Elegant Precision</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SHOP THE LOOK -->
+    <section class="shop-section" id="shop">
+        <div class="section-head reveal">
+            <h2>Shop The Look</h2>
+            <span class="meta">Trending Products</span>
+        </div>
+        
+        <div class="product-grid">
+            <div class="product-card reveal">
+                <div class="product-img">
+                    <span class="price-tag">Premium</span>
+                    <span class="display-text">Curling<br>Wand Set</span>
+                </div>
+                <h4>Premium 3-in-1 Ceramic Curling Wand Set</h4>
+                <div class="price-row">
+                    <span class="current">Rs. 2,499</span>
+                    <span class="was">Rs. 3,999</span>
+                </div>
+                <a href="https://amazon.in/s?k=curling+wand+set+ceramic" target="_blank" class="shop-btn">Shop on Amazon</a>
+            </div>
+            
+            <div class="product-card reveal">
+                <div class="product-img">
+                    <span class="price-tag">Bestseller</span>
+                    <span class="display-text">Cherry<br>Red Polish</span>
+                </div>
+                <h4>Glossy Cherry Red Polish & Charm Kit</h4>
+                <div class="price-row">
+                    <span class="current">Rs. 499</span>
+                    <span class="was">Rs. 899</span>
+                </div>
+                <a href="https://amazon.in/s?k=cherry+red+nail+polish+kit" target="_blank" class="shop-btn">Shop on Amazon</a>
+            </div>
+            
+            <div class="product-card reveal">
+                <div class="product-img">
+                    <span class="price-tag">New</span>
+                    <span class="display-text">Chrome<br>Powder</span>
+                </div>
+                <h4>Ultra-Fine Holographic Nail Art Chrome Powder</h4>
+                <div class="price-row">
+                    <span class="current">Rs. 349</span>
+                    <span class="was">Rs. 599</span>
+                </div>
+                <a href="https://amazon.in/s?k=holographic+nail+chrome+powder" target="_blank" class="shop-btn">Shop on Amazon</a>
+            </div>
+            
+            <div class="product-card reveal">
+                <div class="product-img">
+                    <span class="price-tag">Trending</span>
+                    <span class="display-text">Freckle<br>Pen Set</span>
+                </div>
+                <h4>Cosmetic-Grade Faux Freckle Pen Set</h4>
+                <div class="price-row">
+                    <span class="current">Rs. 899</span>
+                    <span class="was">Rs. 1,499</span>
+                </div>
+                <a href="https://amazon.in/s?k=faux+freckle+pen+set" target="_blank" class="shop-btn">Shop on Amazon</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- DAILY TREND BANNER -->
+    <section class="trend-banner" id="about">
+        <p class="day-theme" id="trend-day-label">Monday's Vibe</p>
+        <h3 id="trend-title">Cherry Red Energy</h3>
+        <p id="trend-desc">Bold, confident, and unapologetically striking. Today is all about embracing the power of classic red tones.</p>
+        <a href="#shop" class="trend-link">
+            Shop the Theme
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+    </section>
+    
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <h2>Join The Edit</h2>
+        <p>Daily beauty inspo, trend drops, and exclusive style notes — delivered every morning.</p>
+        <form onsubmit="handleSubscribe(event)">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer>
+        <div class="logo">The Curated Closet</div>
+        <p>&copy; 2025 The Curated Closet. All rights reserved.</p>
+        <p class="affiliate">As an Amazon Associate, Flipkart Affiliate, and partner with premium beauty networks, we earn from qualifying purchases.</p>
+        <div class="links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Affiliate Disclosure</a>
+        </div>
+    </footer>
+    
+    <script src="trends.js"></script>
+    <script>
+        // Scroll animations
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(el => {
+                if (el.isIntersecting) {
+                    el.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+        
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+        
+        // Newsletter
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            alert('Welcome to The Edit. \n\nYour first daily inspo arrives tomorrow morning.');
+            input.value = '';
+        }
+        
+        // Set dates
+        const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        const now = new Date();
+        const dateStr = days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate();
+        document.getElementById('hero-date').textContent = dateStr + ' — Daily Style';
+        document.getElementById('gallery-date').textContent = 'Updated Daily';
+    </script>
+</body>
+</html>
